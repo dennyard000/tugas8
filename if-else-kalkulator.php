@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator If Else If</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Kalkulator Sederhana (If Else If)</h2>
+    <form method="post">
+        <input type="number" name="angka1" placeholder="Angka 1" required>
+        <input type="number" name="angka2" placeholder="Angka 2" required>
+        <select name="operasi">
+            <option value="tambah">+</option>
+            <option value="kurang">-</option>
+            <option value="kali">×</option>
+            <option value="bagi">÷</option>
+        </select>
+        <button type="submit" name="hitung">Hitung</button>
+    </form>
+
+    <?php
+    if (isset($_POST['hitung'])) {
+        $a = $_POST['angka1'];
+        $b = $_POST['angka2'];
+        $op = $_POST['operasi'];
+
+        if ($op == "tambah") {
+            echo "Hasil: " . ($a + $b);
+        } elseif ($op == "kurang") {
+            echo "Hasil: " . ($a - $b);
+        } elseif ($op == "kali") {
+            echo "Hasil: " . ($a * $b);
+        } elseif ($op == "bagi") {
+            echo $b != 0 ? "Hasil: " . ($a / $b) : "Error: Tidak bisa dibagi nol!";
+        } else {
+            echo "Operasi tidak dikenal.";
+        }
+    }
+    ?>
+</body>
+</html>
